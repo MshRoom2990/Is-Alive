@@ -6,14 +6,14 @@ from urllib.parse import urlparse
 import requests
 
 
-USE_COLOR = sys.platform != "win32"
+NOT_WIN32 = sys.platform != "win32"
 
-GREEN = "\033[32m" if USE_COLOR else ""
-RED = "\033[31m" if USE_COLOR else ""
-YELLOW = "\033[33m" if USE_COLOR else ""
-BLUE = "\033[34m" if USE_COLOR else ""
-WHITE = "\033[37m" if USE_COLOR else ""
-RESET = "\033[0m" if USE_COLOR else ""
+GREEN = "\033[32m" if NOT_WIN32 else ""
+RED = "\033[31m" if NOT_WIN32 else ""
+YELLOW = "\033[33m" if NOT_WIN32 else ""
+BLUE = "\033[34m" if NOT_WIN32 else ""
+WHITE = "\033[37m" if NOT_WIN32 else ""
+RESET = "\033[0m" if NOT_WIN32 else ""
 
 
 class App:
@@ -166,4 +166,4 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
